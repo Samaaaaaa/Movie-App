@@ -12,7 +12,7 @@
 <body>
 
     <div class=" w-75 divsearch p-4 ">
-        <input onclick="getTrending('Search')" type="text" placeholder="Search" class=" form-control bg-transparent searchh text-white w-75">
+        <input id="searchInput" onkeyup="if (event.key === 'Enter') getTrending('Search')" type="text" placeholder="Search movies, press Enter" class=" form-control bg-transparent searchh text-white w-75">
     </div>
 
     <div class="sidemenu min-vh-100 position-fixed d-flex top-0">
@@ -55,6 +55,7 @@
     </div>
 
     <div class="container min-vh-100">
+        <h1 class="text-white text-center fs-3 pt-4">Movie App</h1>
         <div class="row py-5 g-3" id="rowData">
             
 
@@ -63,7 +64,7 @@
 
     <div class="contact my-5">
         <div class="container">
-            <h1 class="my-3">Contact Us</h1>
+            <h2 class="my-3">Contact Us</h2>
             <div class="row g-4">
                 <div class="col-md-6">
                     <input type="text" id="nameInput" onkeyup="validation()" class="form-control" placeholder="Enter Your Name">

@@ -1,3 +1,6 @@
+const TMDB_API_KEY = "eba8b9a7199efdcb0ca1f96879b83c44";
+const TMDB_API = "https://api.themoviedb.org/3";
+
 let submitBt = document.getElementById("submitBt");
 let nameTouch = false;
 let emailTouch = false;
@@ -40,22 +43,24 @@ async function getTrending(category) {
     let https = ''
 
     if (category === 'Now Playing') {
-        https = await fetch(`https://api.themoviedb.org/3/movie/now_playing?api_key=eba8b9a7199efdcb0ca1f96879b83c44`)
+        https = await fetch(`${TMDB_API}/movie/now_playing?api_key=${TMDB_API_KEY}`)
         console.log('Now Playing')
     } else if (category === 'Popular') {
-        https = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=eba8b9a7199efdcb0ca1f96879b83c44`)
+        https = await fetch(`${TMDB_API}/movie/popular?api_key=${TMDB_API_KEY}`)
         console.log('Popular')
     } else if (category === 'Top Rated') {
-        https = await fetch(`https://api.themoviedb.org/3/movie/top_rated?api_key=eba8b9a7199efdcb0ca1f96879b83c44`)
+        https = await fetch(`${TMDB_API}/movie/top_rated?api_key=${TMDB_API_KEY}`)
         console.log('Top Rated')
     } else if (category === 'Trends') {
-        https = await fetch(`https://api.themoviedb.org/3/trending/movie/day?api_key=eba8b9a7199efdcb0ca1f96879b83c44`)
+        https = await fetch(`${TMDB_API}/trending/movie/day?api_key=${TMDB_API_KEY}`)
         console.log('Trends')
     } else if (category === 'Upcoming') {
-        https = await fetch(`https://api.themoviedb.org/3/movie/upcoming?api_key=eba8b9a7199efdcb0ca1f96879b83c44`)
+        https = await fetch(`${TMDB_API}/movie/upcoming?api_key=${TMDB_API_KEY}`)
         console.log('Upcoming')
     } else if (category === 'Search') {
-        https = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=eba8b9a7199efdcb0ca1f96879b83c44&query=text`)
+        const query = document.getElementById("searchInput").value.trim()
+        if (!query) return
+        https = await fetch(`${TMDB_API}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}`)
         console.log('Search')
     }
 
@@ -76,7 +81,7 @@ function displayTrends(arr) {
                     </div>
                     <div class="movieLayer text-white p-2">
                         <div class="">
-                        <h1 class="text-center py-2  ">${arr[i].title}</h1>
+                        <h3 class="text-center py-2  ">${arr[i].title}</h3>
                         <p class="">${arr[i].overview}</p>
                         <span class="">${arr[i].release_date}</span>
                         <div class="d-flex">
